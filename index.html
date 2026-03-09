@@ -1,0 +1,16 @@
+<h1>My App Store</h1>
+
+<ul id="apps"></ul>
+
+<script>
+fetch("/apps")
+.then(res=>res.json())
+.then(data=>{
+ let list=document.getElementById("apps");
+ data.forEach(app=>{
+   let li=document.createElement("li");
+   li.textContent=app.name + " - " + app.developer;
+   list.appendChild(li);
+ });
+});
+</script>
